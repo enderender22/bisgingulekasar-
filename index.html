@@ -1,0 +1,156 @@
+{\rtf1\ansi\ansicpg1254\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="tr">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1" />\
+  <title>Adana Kerhaneler - Gule'nin Sayfas\uc0\u305 </title>\
+  <style>\
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');\
+    body \{\
+      margin: 0;\
+      height: 100vh;\
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);\
+      background-size: 200% 200%;\
+      animation: gradientShift 20s ease infinite;\
+      font-family: 'Poppins', sans-serif;\
+      color: #fff;\
+      display: flex;\
+      flex-direction: column;\
+      align-items: center;\
+      justify-content: center;\
+      text-align: center;\
+      padding: 20px;\
+    \}\
+    @keyframes gradientShift \{\
+      0% \{background-position:0% 50%;\}\
+      50% \{background-position:100% 50%;\}\
+      100% \{background-position:0% 50%;\}\
+    \}\
+    h1 \{\
+      font-size: 2.5rem;\
+      margin-bottom: 40px;\
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);\
+    \}\
+    .btn-group \{\
+      display: flex;\
+      gap: 20px;\
+      flex-wrap: wrap;\
+      justify-content: center;\
+      margin-bottom: 40px;\
+    \}\
+    button \{\
+      background: #ff4e50;\
+      border: none;\
+      padding: 15px 35px;\
+      font-size: 1.2rem;\
+      font-weight: 700;\
+      border-radius: 50px;\
+      cursor: pointer;\
+      box-shadow: 0 5px 15px rgba(255,78,80,0.4);\
+      color: white;\
+      transition: background 0.3s ease, transform 0.2s ease;\
+    \}\
+    button:hover \{\
+      background: #e04345;\
+      transform: scale(1.05);\
+      box-shadow: 0 8px 25px rgba(224,67,69,0.6);\
+    \}\
+    iframe \{\
+      width: 90vw;\
+      max-width: 640px;\
+      height: 360px;\
+      border-radius: 15px;\
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);\
+      border: none;\
+      transition: box-shadow 0.3s ease;\
+    \}\
+    iframe:hover \{\
+      box-shadow: 0 15px 60px rgba(0,0,0,0.9);\
+    \}\
+    #toggleMuteBtn \{\
+      margin-top: 25px;\
+      background: #2ecc71;\
+      box-shadow: 0 5px 15px rgba(46,204,113,0.4);\
+    \}\
+    #toggleMuteBtn:hover \{\
+      background: #27ae60;\
+      box-shadow: 0 8px 25px rgba(39,174,96,0.7);\
+    \}\
+    @media (max-width: 600px) \{\
+      h1 \{font-size: 1.7rem;\}\
+      button \{\
+        padding: 12px 25px;\
+        font-size: 1rem;\
+      \}\
+      iframe \{\
+        height: 200px;\
+      \}\
+    \}\
+  </style>\
+</head>\
+<body>\
+\
+  <h1>Adana Kerhanelerinin Y\uc0\u305 ld\u305 z Ka\u351 arlar\u305 ndan Bi\u351 ginin Anas\u305  Gule'nin Sayfas\u305 na Ho\u351 geldin!</h1>\
+\
+  <div class="btn-group">\
+    <button id="kuzenBtn">Kuzenin S\uc0\u304 KMES\u304  \u304 \'e7in T\u305 kla</button>\
+    <button id="gunesBtn">G\'fcne\uc0\u351 in S\u304 KMES\u304  \u304 \'e7in T\u305 kla</button>\
+  </div>\
+\
+  <iframe id="ytplayer"\
+    src="https://www.youtube.com/embed/LjJ03usuTHM?enablejsapi=1&autoplay=1&mute=1"\
+    allow="autoplay; encrypted-media"\
+    allowfullscreen\
+    title="YouTube \uc0\u350 ark\u305 "\
+  ></iframe>\
+\
+  <button id="toggleMuteBtn">Videonun Sesini A\'e7</button>\
+\
+<script src="https://www.youtube.com/iframe_api"></script>\
+<script>\
+  let player;\
+  function onYouTubeIframeAPIReady() \{\
+    player = new YT.Player('ytplayer', \{\
+      events: \{\
+        'onReady': onPlayerReady\
+      \}\
+    \});\
+  \}\
+\
+  function onPlayerReady(event) \{\
+    // Video sessiz oynuyor otomatik\
+    event.target.mute();\
+    event.target.playVideo();\
+  \}\
+\
+  const toggleMuteBtn = document.getElementById('toggleMuteBtn');\
+  toggleMuteBtn.addEventListener('click', () => \{\
+    if (player.isMuted()) \{\
+      player.unMute();\
+      toggleMuteBtn.innerText = "\'e7alg\uc0\u305 c\u305  kar\u305 s\u305  ka\u351 ar\u305  seni";\
+    \} else \{\
+      player.mute();\
+      toggleMuteBtn.innerText = "bi\uc0\u351 ginin anas\u305  elden gitmesi i\'e7in t\u305 kla";\
+    \}\
+  \});\
+\
+  document.getElementById('kuzenBtn').addEventListener('click', () => \{\
+    alert('Kuzenin S\uc0\u304 KMES\u304  Butonuna T\u305 kland\u305 !');\
+    // Buraya istedi\uc0\u287 in ba\u351 ka i\u351 lemleri ekleyebilirsin\
+  \});\
+  document.getElementById('gunesBtn').addEventListener('click', () => \{\
+    alert('G\'fcne\uc0\u351 in S\u304 KMES\u304  Butonuna T\u305 kland\u305 !');\
+    // Buraya istedi\uc0\u287 in ba\u351 ka i\u351 lemleri ekleyebilirsin\
+  \});\
+</script>\
+\
+</body>\
+</html>\
+}
